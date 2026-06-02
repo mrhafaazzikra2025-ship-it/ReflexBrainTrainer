@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_game"
+        android:icon="@android:drawable/ic_media_play"
+        android:title="Play Trainer" />
+    <item
+        android:id="@+id/nav_history"
+        android:icon="@android:drawable/ic_menu_my_calendar"
+        android:title="My Scores" />
+</menu>

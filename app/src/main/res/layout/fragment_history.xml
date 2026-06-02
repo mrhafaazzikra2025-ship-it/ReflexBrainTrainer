@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_gradient_soft">
+
+    <!-- Clean Rounded Search Bar Input Field Bar -->
+    <EditText
+        android:id="@+id/etSearchScores"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_margin="12dp"
+        android:background="@drawable/bg_input_field"
+        android:hint="Search scores..."
+        android:inputType="number"
+        android:paddingHorizontal="16dp"
+        android:drawableStart="@android:drawable/ic_menu_search"
+        android:drawablePadding="12dp"
+        android:elevation="2dp"
+        android:textColor="#333333"/>
+
+    <!-- Segmented Filter Control Bar (Normal Mode vs Streak Mode) -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayoutMode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="8dp"
+        android:background="@android:color/transparent"
+        app:tabSelectedTextColor="#3F51B5"
+        app:tabTextColor="#757575"
+        app:tabIndicatorColor="#3F51B5"
+        app:tabIndicatorHeight="3dp"
+        app:tabGravity="fill"
+        app:tabMode="fixed">
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⚡ Normal Mode" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔥 Streak Mode" />
+    </com.google.android.material.tabs.TabLayout>
+
+    <!-- Main Dynamic List Display Recycler -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvScoreHistory"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="8dp"
+        android:clipToPadding="false"/>
+
+</LinearLayout>

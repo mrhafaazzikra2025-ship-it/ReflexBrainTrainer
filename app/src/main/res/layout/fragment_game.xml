@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurfaceVariant"
+    android:padding="24dp">
+
+    <!-- Streak Mode Button (Pill-shaped, using our soft secondary color) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnGoToStreak"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🔥 Try Streak Mode"
+        android:textSize="13sp"
+        android:textColor="?attr/colorOnSecondaryContainer"
+        app:backgroundTint="?attr/colorSecondaryContainer"
+        app:cornerRadius="100dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Soft, clean Instruction Panel -->
+    <TextView
+        android:id="@+id/tvInstructions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Tap START. Wait for the screen to turn bright GREEN, then tap the button as fast as you can!"
+        android:textAlignment="center"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="15sp"
+        android:lineSpacingMultiplier="1.2"
+        app:layout_constraintTop_toBottomOf="@id/btnGoToStreak" />
+
+    <!-- Interactive Game Box (Upgraded to M3 MaterialCardView for softer shadows and smooth clipping) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardTargetWrapper"
+        style="@style/Widget.Material3.CardView.Elevated"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="32dp"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="2dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintBottom_toTopOf="@id/tvTimerResult"
+        app:layout_constraintTop_toBottomOf="@id/tvInstructions">
+
+        <FrameLayout
+            android:id="@+id/gameTargetPanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/colorPrimary">
+
+            <TextView
+                android:id="@+id/tvPanelStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="TAP START BELOW"
+                android:textColor="?attr/colorOnPrimary"
+                android:textSize="20sp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.08" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Modern Large Score Display -->
+    <TextView
+        android:id="@+id/tvTimerResult"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:text="Result: 000 ms"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="36sp"
+        android:fontFamily="sans-serif-black"
+        app:layout_constraintBottom_toTopOf="@id/btnStartGame"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- High-Affordance Action Button (No custom drawable needed, fully managed by M3 styles) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnStartGame"
+        style="@style/Widget.Material3.Button"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:text="START GAME"
+        android:textSize="16sp"
+        android:textColor="?attr/colorOnSecondary"
+        app:backgroundTint="?attr/colorSecondary"
+        app:cornerRadius="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

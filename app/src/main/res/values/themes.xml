@@ -1,0 +1,36 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Main App Theme -->
+    <style name="Theme.ReflexBrainTrainer" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary branding colors (Soft Deep Slate Blue) -->
+        <item name="colorPrimary">#2B3A67</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#E2E7F3</item>
+        <item name="colorOnPrimaryContainer">#141D3A</item>
+
+        <!-- Secondary/Accent colors (Energizing Soft Coral) -->
+        <item name="colorSecondary">#FF6B6B</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#FFE3E3</item>
+        <item name="colorOnSecondaryContainer">#5C1E1E</item>
+
+        <!-- Background & Surface colors (Clean, low-strain backgrounds) -->
+        <item name="android:windowBackground">#F8F9FA</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#1C1B1F</item>
+        <item name="colorSurfaceVariant">#E7E7EC</item>
+        <item name="colorOnSurfaceVariant">#49454F</item>
+
+        <!-- Global Shape Style (Soft, rounded corners instead of sharp edges) -->
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Reflex.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Reflex.Large</item>
+    </style>
+
+    <!-- Smooth, rounded corner configurations -->
+    <style name="ShapeAppearance.Reflex.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Reflex.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerSize">24dp</item>
+    </style>
+</resources>
