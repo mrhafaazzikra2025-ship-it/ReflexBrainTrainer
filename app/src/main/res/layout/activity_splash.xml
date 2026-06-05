@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#3F51B5"
+    android:background="#121212"
     android:gravity="center">
 
     <TextView
@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:text="REFLEX BRAIN\nTRAINER"
         android:textAlignment="center"
-        android:textColor="@color/white"
+        android:textColor="#FFFFFF"
         android:textSize="32sp"
         android:textStyle="bold" />
 
@@ -21,5 +21,6 @@
         android:layout_below="@id/splash_title"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="32dp"
-        android:indeterminateTint="@color/white" />
+        android:indeterminateTint="#FFFFFF" />
+
 </RelativeLayout>

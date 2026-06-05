@@ -6,7 +6,18 @@
     android:orientation="vertical"
     android:background="@drawable/bg_gradient_soft">
 
-    <!-- Clean Rounded Search Bar Input Field Bar -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnBackToGame"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:text="Back to Game"
+        android:textColor="#3F51B5"
+        app:icon="@android:drawable/ic_menu_revert"
+        app:iconTint="#3F51B5" />
+
     <EditText
         android:id="@+id/etSearchScores"
         android:layout_width="match_parent"
@@ -21,7 +32,6 @@
         android:elevation="2dp"
         android:textColor="#333333"/>
 
-    <!-- Segmented Filter Control Bar (Normal Mode vs Streak Mode) -->
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabLayoutMode"
         android:layout_width="match_parent"
@@ -47,11 +57,11 @@
             android:text="🔥 Streak Mode" />
     </com.google.android.material.tabs.TabLayout>
 
-    <!-- Main Dynamic List Display Recycler -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvScoreHistory"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:paddingHorizontal="8dp"
         android:clipToPadding="false"/>
 

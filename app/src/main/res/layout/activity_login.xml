@@ -8,31 +8,34 @@
     android:gravity="center"
     android:background="@drawable/bg_gradient_soft">
 
+    <!-- 🧠 TITLE -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="🧠 Brain Trainer"
-        android:textSize="32sp"
+        android:textSize="34sp"
         android:textStyle="bold"
-        android:textColor="#3F51B5"
-        android:layout_marginBottom="8dp"/>
+        android:textColor="#FFFFFF"
+        android:letterSpacing="0.05"
+        android:layout_marginBottom="6dp"/>
 
+    <!-- ✨ SUBTITLE -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Test your cognitive speed"
-        android:textSize="16sp"
-        android:textColor="#5C6BC0"
+        android:text="Train your cognitive speed"
+        android:textSize="14sp"
+        android:textColor="#CCCCCC"
         android:layout_marginBottom="32dp"/>
 
+    <!-- 🧊 CARD -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="24dp"
         android:background="@drawable/bg_rounded_card"
-        android:elevation="6dp"
-        android:translationZ="2dp">
+        android:elevation="10dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -40,7 +43,7 @@
             android:text="Sign In"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="#333333"
+            android:textColor="#222222"
             android:layout_marginBottom="20dp"/>
 
         <EditText
@@ -52,7 +55,8 @@
             android:background="@drawable/bg_input_field"
             android:paddingHorizontal="16dp"
             android:layout_marginBottom="16dp"
-            android:textColor="#333333"/>
+            android:textColor="#333333"
+            android:textColorHint="#888888"/>
 
         <EditText
             android:id="@+id/etPassword"
@@ -63,7 +67,8 @@
             android:background="@drawable/bg_input_field"
             android:paddingHorizontal="16dp"
             android:layout_marginBottom="24dp"
-            android:textColor="#333333"/>
+            android:textColor="#333333"
+            android:textColorHint="#888888"/>
 
         <Button
             android:id="@+id/btnLogin"
@@ -71,19 +76,22 @@
             android:layout_height="52dp"
             android:text="LOGIN"
             android:textStyle="bold"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
             android:background="@drawable/bg_capsule_button"
-            app:backgroundTint="@null"
-            android:textColor="@color/white"
-            android:elevation="4dp"/>
+            app:backgroundTint="@null"/>
+
     </LinearLayout>
 
+    <!-- 🔗 REGISTER -->
     <TextView
         android:id="@+id/tvRegisterLink"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Don't have an account? Register here"
-        android:textColor="#FF4081"
-        android:layout_marginTop="24dp"
+        android:text="Create new account"
+        android:textColor="#BBBBBB"
         android:textStyle="bold"
+        android:layout_marginTop="24dp"
         android:textSize="14sp"/>
+
 </LinearLayout>

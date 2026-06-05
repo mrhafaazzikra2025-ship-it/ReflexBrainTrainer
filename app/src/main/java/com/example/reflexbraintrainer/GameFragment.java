@@ -14,6 +14,7 @@ import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.google.android.material.card.MaterialCardView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -31,6 +32,7 @@ public class GameFragment extends Fragment {
     private TextView tvPanelStatus, tvTimerResult;
     private Button btnStartGame;
     private Button btnGoToStreak;
+    private MaterialCardView cardResult;
 
     private final Handler gameHandler = new Handler(Looper.getMainLooper());
     private Runnable gameRunnable;
@@ -60,6 +62,7 @@ public class GameFragment extends Fragment {
         gameTargetPanel = view.findViewById(R.id.gameTargetPanel);
         tvPanelStatus = view.findViewById(R.id.tvPanelStatus);
         tvTimerResult = view.findViewById(R.id.tvTimerResult);
+        cardResult = view.findViewById(R.id.cardResult);
         btnStartGame = view.findViewById(R.id.btnStartGame);
 
         // NEW BUTTON
@@ -139,6 +142,12 @@ public class GameFragment extends Fragment {
         tvTimerResult.setText(
                 "Result: --- ms"
         );
+
+        cardResult.setCardBackgroundColor(
+                Color.parseColor("#2A2A2A")
+        );
+
+        tvTimerResult.setTextColor(Color.WHITE);
 
         tvPanelStatus.setText(
                 "WAIT FOR IT..."
@@ -226,11 +235,7 @@ public class GameFragment extends Fragment {
             long inputScore =
                     endTime - startTime;
 
-            tvTimerResult.setText(
-                    "Result: "
-                            + inputScore
-                            + " ms"
-            );
+            updateResultAppearance(inputScore);
 
             saveScoreToServer(
                     (int) inputScore
@@ -266,6 +271,67 @@ public class GameFragment extends Fragment {
 
             resetGameEngine();
         }
+    }
+
+    private void updateResultAppearance(long reactionTime) {
+
+        if (cardResult == null) return;
+
+        String rating;
+
+        if (reactionTime < 200) {
+
+            rating = "EXCELLENT";
+            cardResult.setCardBackgroundColor(
+                    Color.parseColor("#4CAF50")
+            );
+
+            tvTimerResult.setTextColor(Color.WHITE);
+
+        }
+        else if (reactionTime < 250) {
+
+            rating = "ABOVE AVERAGE";
+            cardResult.setCardBackgroundColor(
+                    Color.parseColor("#2196F3")
+            );
+
+            tvTimerResult.setTextColor(Color.WHITE);
+
+        }
+        else if (reactionTime < 300) {
+
+            rating = "AVERAGE";
+            cardResult.setCardBackgroundColor(
+                    Color.parseColor("#FFEB3B")
+            );
+
+            tvTimerResult.setTextColor(Color.BLACK);
+
+        }
+        else if (reactionTime < 350) {
+
+            rating = "BELOW AVERAGE";
+            cardResult.setCardBackgroundColor(
+                    Color.parseColor("#FF9800")
+            );
+
+            tvTimerResult.setTextColor(Color.WHITE);
+
+        }
+        else {
+
+            rating = "NEEDS IMPROVEMENT";
+            cardResult.setCardBackgroundColor(
+                    Color.parseColor("#F44336")
+            );
+
+            tvTimerResult.setTextColor(Color.WHITE);
+        }
+
+        tvTimerResult.setText(
+                reactionTime + " ms\n" + rating
+        );
     }
 
     private void stopBackgroundMusic() {

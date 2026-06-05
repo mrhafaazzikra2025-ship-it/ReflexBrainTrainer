@@ -3,125 +3,123 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurfaceVariant"
+    android:background="#0D0D0D"
     android:padding="24dp">
 
+    <!-- 🔙 BACK BUTTON -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnBackToNormal"
-        style="@style/Widget.Material3.Button.TonalButton"
+        style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="⬅ Normal Mode"
-        android:textSize="13sp"
-        android:textColor="?attr/colorOnPrimaryContainer"
-        app:backgroundTint="?attr/colorPrimaryContainer"
-        app:cornerRadius="100dp"
+        android:text="⬅ Normal"
+        android:textColor="#AAAAAA"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- ❤️ HEARTS -->
     <LinearLayout
         android:id="@+id/layoutHearts"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:gravity="center_vertical"
-        app:layout_constraintBottom_toBottomOf="@id/btnBackToNormal"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btnBackToNormal">
+        app:layout_constraintTop_toTopOf="@id/btnBackToNormal"
+        app:layout_constraintBottom_toBottomOf="@id/btnBackToNormal">
 
         <ImageView
             android:id="@+id/ivHeart1"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
             android:layout_marginEnd="6dp"
-            android:contentDescription="Life One"
-            android:src="@drawable/heart" />
+            android:src="@drawable/heart"
+            android:tint="#FF4D6D" />
 
         <ImageView
             android:id="@+id/ivHeart2"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
             android:layout_marginEnd="6dp"
-            android:contentDescription="Life Two"
-            android:src="@drawable/heart" />
+            android:src="@drawable/heart"
+            android:tint="#FF4D6D" />
 
         <ImageView
             android:id="@+id/ivHeart3"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:contentDescription="Life Three"
-            android:src="@drawable/heart" />
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/heart"
+            android:tint="#FF4D6D" />
     </LinearLayout>
 
+    <!-- 🧠 INSTRUCTION -->
     <TextView
         android:id="@+id/tvStreakInstructions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="STREAK MODE: Tap when the panel changes color! Tap early or miss the trigger, and you lose a life. How long can you survive?"
+        android:text="Wait → GREEN → TAP FAST. Early tap = lose ❤️"
         android:textAlignment="center"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        android:textSize="14sp"
-        android:lineSpacingMultiplier="1.2"
+        android:textColor="#777777"
+        android:textSize="13sp"
         app:layout_constraintTop_toBottomOf="@id/btnBackToNormal" />
 
+    <!-- 🎯 GAME PANEL -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardStreakTargetWrapper"
-        style="@style/Widget.Material3.CardView.Elevated"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="24dp"
         android:layout_marginBottom="32dp"
-        app:cardCornerRadius="28dp"
-        app:cardElevation="2dp"
-        app:strokeWidth="0dp"
-        app:layout_constraintBottom_toTopOf="@id/tvCurrentStreak"
-        app:layout_constraintTop_toBottomOf="@id/tvStreakInstructions">
+        app:cardCornerRadius="32dp"
+        app:cardElevation="10dp"
+        app:cardBackgroundColor="#1A1A1A"
+        app:strokeColor="#2A2A2A"
+        app:strokeWidth="1dp"
+        app:layout_constraintTop_toBottomOf="@id/tvStreakInstructions"
+        app:layout_constraintBottom_toTopOf="@id/tvCurrentStreak">
 
         <FrameLayout
             android:id="@+id/streakTargetPanel"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="?attr/colorPrimary">
+            android:background="#222222">
 
             <TextView
                 android:id="@+id/tvStreakPanelStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="READY PLAYER ONE"
-                android:textColor="?attr/colorOnPrimary"
+                android:text="READY"
+                android:textColor="#FFFFFF"
                 android:textSize="20sp"
-                android:fontFamily="sans-serif-medium"
-                android:letterSpacing="0.08" />
+                android:letterSpacing="0.1" />
         </FrameLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- 🔥 STREAK SCORE -->
     <TextView
         android:id="@+id/tvCurrentStreak"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="32dp"
-        android:text="Current Streak: 0 🔥"
-        android:textColor="?attr/colorSecondary"
-        android:textSize="32sp"
+        android:text="0 🔥"
+        android:textColor="#FF6A00"
+        android:textSize="40sp"
         android:fontFamily="sans-serif-black"
         app:layout_constraintBottom_toTopOf="@id/btnStartStreakGame"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- 🚀 START BUTTON -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnStartStreakGame"
-        style="@style/Widget.Material3.Button"
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:text="START RUN"
         android:textSize="16sp"
-        android:textColor="?attr/colorOnSecondary"
-        app:backgroundTint="?attr/colorSecondary"
-        app:cornerRadius="20dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        android:textColor="#FFFFFF"
+        app:backgroundTint="#333333"
+        app:cornerRadius="24dp"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

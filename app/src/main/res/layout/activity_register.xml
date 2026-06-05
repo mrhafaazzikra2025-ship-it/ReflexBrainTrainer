@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:padding="24dp"
     android:gravity="center"
-    android:background="#F5F5F5">
+    android:background="#121212">
 
     <TextView
         android:layout_width="wrap_content"
@@ -13,16 +13,17 @@
         android:text="Create Account"
         android:textSize="28sp"
         android:textStyle="bold"
-        android:textColor="#3F51B5"
+        android:textColor="#FFFFFF"
         android:layout_marginBottom="32dp"/>
 
     <EditText
         android:id="@+id/etRegUsername"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:hint="Choose Username"
-        android:inputType="text"
-        android:background="@android:color/white"
+        android:hint="Username"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#888888"
+        android:background="#2A2A2A"
         android:paddingLeft="16dp"
         android:layout_marginBottom="16dp"/>
 
@@ -30,9 +31,11 @@
         android:id="@+id/etRegPassword"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:hint="Create Password"
+        android:hint="Password"
         android:inputType="textPassword"
-        android:background="@android:color/white"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#888888"
+        android:background="#2A2A2A"
         android:paddingLeft="16dp"
         android:layout_marginBottom="24dp"/>
 
@@ -41,15 +44,16 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:text="Register"
-        android:backgroundTint="#FF4081"
-        android:textColor="@color/white"/>
+        android:backgroundTint="#333333"
+        android:textColor="#FFFFFF"/>
 
     <TextView
         android:id="@+id/tvLoginLink"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Already registered? Login here"
-        android:textColor="#3F51B5"
+        android:text="Already registered? Login"
+        android:textColor="#AAAAAA"
         android:layout_marginTop="16dp"
         android:textStyle="bold"/>
+
 </LinearLayout>
